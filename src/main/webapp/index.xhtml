@@ -64,7 +64,8 @@
                <h:inputTextarea id="conversation" rows="30" cols="50" readonly="true"
                                 value="#{bb.conversation}" title="Conversation entière"/>
             </h:panelGrid>
-
+            <h:commandButton id="debugbutton" value="#{bb.debug?'Mode Normal':'Mode Debug'}"
+                             action="#{bb.toggleDebug()}"/>
          </h:panelGrid>
       </h:form>
    </f:view>

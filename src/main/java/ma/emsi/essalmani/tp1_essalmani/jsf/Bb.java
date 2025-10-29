@@ -21,7 +21,7 @@ import java.util.Locale;
 @Named
 @ViewScoped
 public class Bb implements Serializable {
-
+    private boolean Debug;
     /**
      * Rôle "système" que l'on attribuera plus tard à un LLM.
      * Valeur par défaut que l'utilisateur peut modifier.
@@ -88,7 +88,17 @@ public class Bb implements Serializable {
     public String getReponse() {
         return reponse;
     }
+    public void toggleDebug() {
+        this.setDebug(!isDebug());
+    }
 
+    private void setDebug(boolean b) {
+        Debug = b;
+    }
+
+    public boolean isDebug(){
+        return Debug;
+    }
     /**
      * setter indispensable pour le textarea.
      *
