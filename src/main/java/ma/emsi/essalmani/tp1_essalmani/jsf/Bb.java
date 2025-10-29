@@ -1,4 +1,4 @@
-package ma.emsi.essalmani.tp1_essalmani;
+package ma.emsi.essalmani.tp1_essalmani.jsf;
 
 
 import jakarta.faces.application.FacesMessage;
