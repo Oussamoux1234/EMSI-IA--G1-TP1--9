@@ -155,6 +155,7 @@ public class Bb implements Serializable {
             return null;
         }
         try {
+            jsonUtil.setSystemRole(roleSysteme);
             LlmInteraction interaction = jsonUtil.envoyerRequete(question);
             this.reponse = interaction.reponseExtraite();
             this.texteRequeteJson = interaction.questionJson();
