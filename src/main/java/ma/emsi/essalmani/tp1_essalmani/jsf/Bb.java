@@ -7,6 +7,8 @@ import jakarta.faces.model.SelectItem;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import ma.emsi.essalmani.tp1_essalmani.llm.JsonUtilPourGemini;
+import ma.emsi.essalmani.tp1_essalmani.llm.LlmInteraction;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -48,6 +50,26 @@ public class Bb implements Serializable {
      * Dernière réponse de l'API OpenAI.
      */
     private String reponse;
+    private String texteRequeteJson;
+    private String texteReponseJson;
+    @Inject
+    private JsonUtilPourGemini jsonUtil;
+
+    public String getTexteRequeteJson() {
+        return roleSysteme;
+    }
+    public String getTexteReponseJson() {
+        return roleSysteme;
+    }
+
+    public void setTexteReponseJson(String TexteReponseJson) {
+        this.texteReponseJson = TexteReponseJson;
+    }
+    public void setTexteRequeteJson(String texteRequeteJson) {
+        this.texteReponseJson = texteRequeteJson;
+    }
+
+
     /**
      * La conversation depuis le début.
      */
@@ -132,17 +154,19 @@ public class Bb implements Serializable {
             facesContext.addMessage(null, message);
             return null;
         }
-        // Entourer la réponse avec "||".
-        this.reponse = "||";
-        // Si la conversation n'a pas encore commencé, ajouter le rôle système au début de la réponse
-        if (this.conversation.isEmpty()) {
-            // Ajouter le rôle système au début de la réponse
-            this.reponse += roleSysteme.toUpperCase(Locale.FRENCH) + "\n";
-            // Invalide le bouton pour changer le rôle système
-            this.roleSystemeChangeable = false;
+        try {
+            LlmInteraction interaction = jsonUtil.envoyerRequete(question);
+            this.reponse = interaction.reponseExtraite();
+            this.texteRequeteJson = interaction.questionJson();
+            this.texteReponseJson = interaction.reponseJson();
+        } catch (Exception e) {
+            FacesMessage message =
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Problème de connexion avec l'API du LLM",
+                            "Problème de connexion avec l'API du LLM" + e.getMessage());
+            facesContext.addMessage(null, message);
         }
-        this.reponse += question.toLowerCase(Locale.FRENCH) + "||";
-        // La conversation contient l'historique des questions-réponses depuis le début.
+
         afficherConversation();
         return null;
     }

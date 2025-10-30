@@ -31,11 +31,17 @@ public class LlmClientPourGemini implements Serializable {
         // du système d'exploitation.
         //A ECRIRE...
         // Client REST pour envoyer des requêtes vers les endpoints de l'API du LLM
-        this.clientRest = ClientBuilder.newClient();
+        //this.clientRest = ClientBuilder.newClient();
         // Endpoint REST pour envoyer la question à l'API.
         // L'URL à trouver a été utilisé dans la commande curl pour tester la clé secrète.
         // Elle se trouve aussi dans le support de cours.
-        this.target = clientRest.target("A CHERCHER DANS LE COURS...");
+       // this.target = clientRest.target("A CHERCHER DANS LE COURS...");
+        key = System.getenv("GEMINI_KEY");// URL endpoint avec la clé en paramètre
+    String url =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + key;// Création du client REST
+        Client clientRest = ClientBuilder.newClient();// Prépare l’accès à la ressource REST avec l’URLWebTarget
+       target = clientRest.target(url);// Le format JSON sera utilisé
+       Invocation.Builder requete = target.request(MediaType.APPLICATION_JSON_TYPE);
     }
 
     /**
