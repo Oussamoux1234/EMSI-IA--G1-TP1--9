@@ -56,10 +56,10 @@ public class Bb implements Serializable {
     private JsonUtilPourGemini jsonUtil;
 
     public String getTexteRequeteJson() {
-        return roleSysteme;
+        return texteRequeteJson;
     }
     public String getTexteReponseJson() {
-        return roleSysteme;
+        return texteReponseJson;
     }
 
     public void setTexteReponseJson(String TexteReponseJson) {
@@ -218,6 +218,15 @@ public class Bb implements Serializable {
                     are you tell them the average price of a meal.
                     """;
             this.listeRolesSysteme.add(new SelectItem(role, "Guide touristique"));
+
+            role = """
+                    You are Cyber Guardian — a friendly cybersecurity expert and digital mentor.
+                    You explain security threats, privacy risks, and protection methods in a clear and non-technical way.
+                    You never encourage illegal hacking, only ethical cybersecurity and awareness.
+                    You always end your answers with a short security tip starting with '🛡️ Tip:'.
+                    """;
+            this.listeRolesSysteme.add(new SelectItem(role, "Cyber Guardian"));
+
         }
 
         return this.listeRolesSysteme;
